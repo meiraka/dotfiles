@@ -1,7 +1,7 @@
 .PHONY: all install
 USER=yuru7
 REPO=PlemolJP
-VERSION=v3.0.0
+VERSION=v3.1.0
 INSTALL_DIR = $(HOME)/.local
 ARCHIVE=PlemolJP_NF_$(VERSION).zip
 OLD=$(filter-out $(ARCHIVE),$(wildcard $(subst $(VERSION),*,$(ARCHIVE))))
