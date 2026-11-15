@@ -1,7 +1,7 @@
 .PHONY: install
 all: install
 
-VERSION=v1.11.2
+VERSION=v1.12.0
 INSTALL_DIR=$(HOME)/.local
 
 OS=$(shell uname -s | tr A-Z a-z)

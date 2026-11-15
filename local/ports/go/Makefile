@@ -1,7 +1,7 @@
 .PHONY: clean install
 all: install
 
-VERSION=go1.27.3
+VERSION=go1.27.4
 INSTALL_PREFIX?=$(HOME)
 INSTALL_DIR=$(INSTALL_PREFIX)/.local/opt
 

@@ -1,7 +1,7 @@
 .PHONY: clean install
 install: link
 
-VERSION=v26.13.0
+VERSION=v26.13.1
 INSTALL_PREFIX?=$(HOME)
 INSTALL_DIR=$(INSTALL_PREFIX)/.local/opt
 

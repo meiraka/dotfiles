@@ -1,7 +1,7 @@
 .PHONY: install uninstall
 all: install
 
-VERSION=v4.54.1
+VERSION=v4.54.3
 INSTALL_DIR=$(HOME)/.local
 
 USER=mikefarah
