@@ -22,6 +22,9 @@ local package_files = function()
     return ret
 end
 
+local cache = { git_url = {} }
+
+
 return {
     -- {
     --     'sainnhe/gruvbox-material',
@@ -131,7 +134,20 @@ return {
                 },
                 lualine_y = {
                     function()
-                        return vim.fn.fnamemodify(vim.b.gitsigns_status_dict.root, ":~")
+                        local cwd = vim.fn.getcwd()
+
+                        if cache.git_url[cwd] ~= nil then
+                            return cache.git_url[cwd]
+                        end
+                        local result = vim.system({ 'git', 'config', '--get', 'remote.origin.url' }):wait(1000)
+                        local out = vim.trim(result.stdout)
+                        if not out then
+                            cache.git_url[cwd] = ""
+                            return ""
+                        end
+
+                        cache.git_url[cwd] = out
+                        return out
                     end,
                     function()
                         local root = vim.b.gitsigns_status_dict.root
