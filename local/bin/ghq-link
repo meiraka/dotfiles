@@ -1,0 +1,50 @@
+#!/bin/sh
+
+base=${HOME}/src/
+cwd=`pwd`
+depth=${1:-1}
+dirs=`find ${cwd}/  -maxdepth $depth -name .git | sed 's/\/.git$//g'`
+
+dst() {
+    url=${1}
+    case "$url" in
+        git@*)
+            echo ${url} | sed 's/^git@//g' | sed 's/\.git$//g' | sed 's/:/\//' 
+        ;;
+        *)
+            return 1
+        ;;
+    esac
+}
+
+
+for src in ${dirs}; do
+    cd ${src}
+    url=`git config --get remote.origin.url`
+    dst="${base}`dst ${url}`"
+    if [ $? != "0" ]; then
+        continue
+    fi
+    if [ "${dst}" == "${src}" ]; then
+        echo "${src}: same path"
+        continue
+    fi
+    if [ -e "${dst}" ]; then
+        if [ -h "${dst}" ]; then
+            target=`readlink -f ${dst}`
+            if [ "${target}" == "${src}" ]; then
+                echo "${src}: already linked"
+                continue
+            fi
+            echo "${src}: different link target: ${dst}: ${target}"
+            continue
+        fi
+        if [ -d "${dst}" ]; then
+            echo "${src}: directory exists: ${dst}"
+            continue
+        fi
+        echo "${src}: file exists: ${dst}"
+        continue
+    fi
+    ln -s "${src}" "${dst}"
+done
