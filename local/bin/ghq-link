@@ -9,9 +9,16 @@ dst() {
     url=${1}
     case "$url" in
         git@*)
-            echo ${url} | sed 's/^git@//g' | sed 's/\.git$//g' | sed 's/:/\//' 
+            echo ${url} | sed 's/^git@//g' | sed 's/\.git$//g' | sed 's/:/\//'
+        ;;
+        ssh://git@*)
+            echo ${url} | sed 's/^ssh:\/\/git@//g' | sed 's/\.git$//g' | sed 's/:/\//'
+        ;;
+        https://*)
+            echo ${url} | sed 's/^https:\/\///g' | sed 's/\.git$//g' | sed 's/:/\//'
         ;;
         *)
+            echo "unsupported url: ${url}"
             return 1
         ;;
     esac
@@ -33,7 +40,6 @@ for src in ${dirs}; do
         if [ -h "${dst}" ]; then
             target=`readlink -f ${dst}`
             if [ "${target}" == "${src}" ]; then
-                echo "${src}: already linked"
                 continue
             fi
             echo "${src}: different link target: ${dst}: ${target}"
