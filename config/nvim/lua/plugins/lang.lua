@@ -4,6 +4,7 @@ return {
     {
         'MeanderingProgrammer/render-markdown.nvim',
         opts = {
+            completions = { lsp = { enabled = true } },
             code = {
                 language_border = ' ',
                 language_left = '',
