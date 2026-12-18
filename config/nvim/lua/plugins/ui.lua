@@ -161,7 +161,10 @@ return {
                         return string.sub(cwd, string.len(root) + 2, -1)
                     end,
                 },
-                lualine_z = { { 'b:gitsigns_status_dict.head' } },
+                lualine_z = {
+                    { 'b:gitsigns_head' },
+                    { 'branch',         icons_enabled = false, cond = function() return vim.b.gitsigns_head == nil end },
+                },
             },
         },
     },
