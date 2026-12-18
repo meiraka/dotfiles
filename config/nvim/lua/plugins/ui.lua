@@ -26,32 +26,32 @@ local cache = { git_url = {} }
 
 
 return {
-    -- {
-    --     'sainnhe/gruvbox-material',
-    --     lazy = false,
-    --     priority = 1000,
-    --     config = function()
-    --         -- Optionally configure and load the colorscheme
-    --         -- directly inside the plugin declaration.
-    --         vim.g.gruvbox_material_sign_column_background = 'linenr'
-    --         vim.g.gruvbox_material_dim_inactive_windows = true
-    --         vim.g.gruvbox_material_background = 'hard'
-    --         -- vim.cmd.colorscheme('gruvbox-material')
-    --     end,
-    -- },
     {
-        'rebelot/kanagawa.nvim',
+        'sainnhe/gruvbox-material',
         lazy = false,
         priority = 1000,
         config = function()
-            require('kanagawa').setup({
-                compile = false,
-                keywordStyle = { italic = false },
-                background = { dark = "dragon" },
-            })
-            vim.cmd.colorscheme('kanagawa')
-        end
+            -- Optionally configure and load the colorscheme
+            -- directly inside the plugin declaration.
+            vim.g.gruvbox_material_sign_column_background = 'linenr'
+            vim.g.gruvbox_material_dim_inactive_windows = true
+            vim.g.gruvbox_material_background = 'hard'
+            vim.cmd.colorscheme('gruvbox-material')
+        end,
     },
+    -- {
+    --     'rebelot/kanagawa.nvim',
+    --     lazy = false,
+    --     priority = 1000,
+    --     config = function()
+    --         require('kanagawa').setup({
+    --             compile = false,
+    --             keywordStyle = { italic = false },
+    --             background = { dark = "dragon" },
+    --         })
+    --         vim.cmd.colorscheme('kanagawa')
+    --     end
+    -- },
     {
         "echasnovski/mini.icons",
         opts = {
