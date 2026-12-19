@@ -1,5 +1,5 @@
 # display
-xrandr --output DP-0 --mode 3840x2160 -r 100
+xrandr --output HDMI-0 --mode 3840x2160 -r 120
 nvidia-settings --load-config-only &
 
 # mouse
