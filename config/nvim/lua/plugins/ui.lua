@@ -265,8 +265,6 @@ return {
                 enabled = true,
                 doc = {
                     enabled = true,
-                    inline = false,
-                    float = true,
                 },
             },
             indent = {

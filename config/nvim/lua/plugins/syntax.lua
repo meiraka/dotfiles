@@ -33,6 +33,7 @@ return {
                 vim.notify("nvim-treesitter: tree-sitter cli is not installed", vim.log.levels.WARN,
                     { title = "Setup plugins" })
             end
+            vim.treesitter.language.register('markdown', { 'codecompanion' })
             vim.api.nvim_create_autocmd('FileType', {
                 pattern = opts.ensure_installed,
                 callback = function()
