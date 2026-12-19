@@ -41,6 +41,7 @@ vim.diagnostic.config({
         },
     },
 })
+vim.filetype.add({ filename = { ['dircolors'] = 'dircolors' } })
 
 vim.keymap.set('n', '<leader>b', '<cmd>b#<cr>')
 require("lazy").setup("plugins")

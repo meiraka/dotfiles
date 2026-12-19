@@ -9,24 +9,17 @@ alias reload="source ~/.zshrc"
 function dc() {
   devcontainer "$1" --workspace-folder . "${@:2}"
 }
-if which lsd > /dev/null 2> /dev/null; then
-  alias ls=lsd
-else
-  if [ `uname` = Darwin ]; then
-    if which gls >/dev/null 2>&1; then
-      # GNU ls
-      alias ls="gls --color=auto"
-      eval $(gdircolors -b ~/.dir_colors 2> /dev/null)
-    else
-      #BSD ls
-      alias ls="ls -G"
-    fi
-  else
-    #GNU ls
+
+if (( $+commands[lsd] )); then
+    alias ls=lsd
+elif (( $+coomands[gls] )); then
+    alias ls="gls --color=auto"
+    alias dircolors=gdircolors
+elif ls --version >/dev/null 2>&1; then
     alias ls="ls --color=auto"
-    eval $(dircolors -b ~/.dir_colors 2> /dev/null)
-  fi
 fi
+
+eval $(dircolors -b ~/.dircolors 2> /dev/null)
 
 alias v=vim
 alias va=valgrind
