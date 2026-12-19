@@ -46,9 +46,12 @@ OTHER_WRITABLE 01;104
 
 *TODO 31;47
 
+# readme
 *README.md 31
+*README.rst 31
 *README 31
 
+# src
 .c 32
 .cc 32
 .cpp 32
@@ -64,6 +67,20 @@ OTHER_WRITABLE 01;104
 .lua 32
 .py 32
 
+# binary
 .class 36
+.jar 36
 .o 36
 .pyc 36
+.test 36
+.war 36
+
+# coverage
+*.out 90
+*coverage.html 90
+*coverage.txt 90
+*coverage.xml 90
+*profile.cov 90
+.coverage 90
+.coverprofile 90
+.test 90
