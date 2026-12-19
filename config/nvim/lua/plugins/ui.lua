@@ -34,8 +34,11 @@ return {
             -- Optionally configure and load the colorscheme
             -- directly inside the plugin declaration.
             vim.g.gruvbox_material_sign_column_background = 'linenr'
-            vim.g.gruvbox_material_dim_inactive_windows = true
             vim.g.gruvbox_material_background = 'hard'
+            vim.g.gruvbox_material_disable_terminal_colors = '1'
+            -- https://github.com/sainnhe/gruvbox-material/issues/243
+            vim.g.gruvbox_material_float_style = "dim"
+
             vim.cmd.colorscheme('gruvbox-material')
         end,
     },
