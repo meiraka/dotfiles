@@ -83,6 +83,8 @@ setopt correct
 setopt hist_ignore_dups
 setopt share_history
 setopt nonomatch
+setopt append_history
+setopt inc_append_history
 
 function history-all { history -E 1 }
 autoload history-search-end
