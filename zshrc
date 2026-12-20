@@ -10,7 +10,9 @@ function dc() {
   devcontainer "$1" --workspace-folder . "${@:2}"
 }
 
-if (( $+commands[lsd] )); then
+if   (( $+commands[eza] )); then
+    alias ls="eza --icons=auto --color=auto --group-directories-first"
+elif (( $+commands[lsd] )); then
     alias ls=lsd
 elif (( $+coomands[gls] )); then
     alias ls="gls --color=auto"
