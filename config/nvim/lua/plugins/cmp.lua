@@ -24,9 +24,6 @@ return {
             fuzzy = { sorts = { 'exact', 'score', 'sort_text' } },
             sources = {
                 default = { "lazydev", "lsp", "path", "buffer" },
-                per_filetype = {
-                    codecompanion = { "codecompanion", "path", "buffer" },
-                },
                 providers = {
                     cmdline_history = {
                         name = 'cmdline_history',
