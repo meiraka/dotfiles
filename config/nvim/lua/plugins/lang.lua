@@ -17,4 +17,13 @@ return {
         },
         ft = markdown,
     },
+    {
+        'nvim-java/nvim-java',
+        opts = { spring_boot_tools = { enable = false } },
+        ft = "java",
+        config = function(_, opts)
+            require('java').setup(opts)
+            vim.lsp.enable('jdtls')
+        end,
+    },
 }
