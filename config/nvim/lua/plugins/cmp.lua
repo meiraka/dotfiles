@@ -16,15 +16,14 @@ return {
         'saghen/blink.cmp',
         version = '1.*',
         dependencies = {
-            { 'saghen/blink.compat',         version = '2.*', lazy = true, opts = {} },
+            { 'saghen/blink.compat',        version = '2.*', lazy = true, opts = {} },
             { 'dmitmel/cmp-cmdline-history' },
-            { 'rafamadriz/friendly-snippets' },
         },
         event = { "InsertEnter", "CmdLineEnter" },
         opts = {
             fuzzy = { sorts = { 'exact', 'score', 'sort_text' } },
             sources = {
-                default = { "lazydev", "lsp", "path", "snippets", "buffer" },
+                default = { "lazydev", "lsp", "path", "buffer" },
                 per_filetype = {
                     codecompanion = { "codecompanion", "path", "buffer" },
                 },
