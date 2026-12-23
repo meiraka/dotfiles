@@ -81,6 +81,7 @@ return {
                 theme = 'auto',
                 section_separators = { left = ' ', right = '' },
                 component_separators = { left = '', right = '' },
+                always_divide_middle = false,
             },
             sections = {
                 lualine_a = {
