@@ -143,7 +143,7 @@ return {
                             return cache.git_url[cwd]
                         end
                         local result = vim.system({ 'git', 'config', '--get', 'remote.origin.url' }):wait(1000)
-                        local out = vim.trim(result.stdout)
+                        local out = vim.trim(result.stdout):gsub("^ssh://", ""):gsub("^git@", ""):gsub("%.git$", ""):gsub(":", "/")
                         if not out then
                             cache.git_url[cwd] = ""
                             return ""
