@@ -1,4 +1,5 @@
 theme = "Gruvbox Material Dark"
+background-opacity = 0.95
 font-family = "PlemolJP Console NF Medium"
 font-family-bold = "PlemolJP Console NF SemiBold"
 font-family-italic = "PlemolJP Console NF ExtraLight"
@@ -17,5 +18,6 @@ keybind = super+0=reset_font_size
 # TODO: url click with shift
 
 window-decoration = "none"
+macos-titlebar-style = hidden
 confirm-close-surface = false
 quit-after-last-window-closed = true
