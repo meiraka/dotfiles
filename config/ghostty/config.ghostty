@@ -1,0 +1,18 @@
+theme = "Gruvbox Material Dark"
+font-family = "PlemolJP Console NF Medium"
+font-family-bold = "PlemolJP Console NF SemiBold"
+font-family-italic = "PlemolJP Console NF ExtraLight"
+font-family-bold-italic = "PlemolJP Console NF SemiBold"
+font-style = ""
+font-style-bold = ""
+font-style-italic = "Italic"
+font-style-bold-italic = "Italic"
+font-size = 12
+keybind = super+v=paste_from_clipboard
+keybind = super+c=copy_to_clipboard
+keybind = super+plus=increase_font_size:1
+keybind = super+minus=decrease_font_size:1
+keybind = super+0=reset_font_size
+# TODO: url click with shift
+
+window-decoration = "none"
