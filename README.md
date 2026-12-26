@@ -2,7 +2,7 @@
 
 * Editor: Neovim
 * Shell: Zsh
-* Terminal: WezTerm
+* Terminal: kitty
 * Window Manager: Xmonad
 * Panel: Polybar
 * Compositor: Picom
@@ -22,7 +22,7 @@ make
 #### EndeavourOS
 
 ```sh
-sudo pacman -S vivaldi wezterm xmonad xmonad-contrib gmrun polybar dunst dmenu nitrogen picom blueman
+sudo pacman -S vivaldi kitty xmonad xmonad-contrib gmrun polybar dunst dmenu nitrogen picom blueman keyd
 sudo pacman -S base-devel cmake unzip ninja curl
 ```
 
