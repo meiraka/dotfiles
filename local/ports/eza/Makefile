@@ -14,6 +14,9 @@ TARGET=$(INSTALL_DIR)/bin/$(BIN_VERSION)
 TARGET_LINK=$(INSTALL_DIR)/bin/$(BIN)
 RELEASE_FILE=$(BIN)_$(TARGET_TRIPLE)
 
+TARGET_TRIPLE_RELEASED = aarch64-unknown-linux-gnu arm-unknown-linux-gnueabihf x86_64-unknown-linux-gnu x86_64-unknown-linux-musl
+ifeq ($(findstring $(TARGET_TRIPLE),$(TARGET_TRIPLE_RELEASED)), $(TARGET_TRIPLE))
+
 _:=$(shell if [ -f "$(TARGET)" ]; then touch "$(TARGET)"; fi)
 
 $(TARGET):
@@ -50,3 +53,8 @@ uninstall:
 INSTALLED=$(subst $(BIN)-,,$(notdir $(shell readlink $(TARGET_LINK))))
 installed:
 	@echo $(INSTALLED)
+
+else
+install update version versions uninstall installed:
+	@echo "not available"
+endif
