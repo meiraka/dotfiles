@@ -10,6 +10,11 @@ if ! pgrep picom; then
     picom -b &
 fi
 
+# keyd
+if ! pgrep keyd-application-mapper; then
+    keyd-application-mapper -d
+fi
+
 # dock
 killall polybar
 polybar &

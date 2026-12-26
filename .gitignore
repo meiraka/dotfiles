@@ -2,6 +2,8 @@ config/gtk-3.0/bookmarks
 config/nvim/plugin/packer_compiled.lua
 vim/autoload
 vim/bundle
+config/keyd/app.lock
+config/keyd/app.log
 *.o
 *.hi
 .netrwhist
