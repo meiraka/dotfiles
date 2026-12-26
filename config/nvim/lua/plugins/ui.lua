@@ -294,8 +294,8 @@ return {
             words = { enabled = true },
         },
         keys = {
-            { "<M-Space>",       function() Snacks.terminal() end,                                       desc = "Terminal",                 mode = { "n", "t" } },
-            { "<M-Esc>",         "<C-\\><C-n>",                                                          desc = "Normal mode",              mode = { "t" } },
+            { "<M-Space>",       function() Snacks.terminal() end,                                       desc = "Terminal",                   mode = { "n", "t" } },
+            { "<M-Esc>",         "<C-\\><C-n>",                                                          desc = "Normal mode",                mode = { "t" } },
             -- Top Pickers & Explorer
             { "<leader><space>", function() Snacks.picker.smart({ filter = { cwd = true } }) end,        desc = "Smart Find Files" },
             { "<leader>,",       function() Snacks.picker.buffers() end,                                 desc = "List Buffers" },
@@ -317,10 +317,15 @@ return {
             { "<leader>gs",      function() Snacks.picker.git_status() end,                              desc = "Git Status" },
             { "<leader>gS",      function() Snacks.picker.git_stash() end,                               desc = "Git Stash" },
             { "<leader>gf",      function() Snacks.picker.git_log_file() end,                            desc = "Git Log File" },
+            -- github
+            { "<leader>gi",      function() Snacks.picker.gh_issue() end,                                desc = "GitHub Issues (open)" },
+            { "<leader>gI",      function() Snacks.picker.gh_issue({ state = "all" }) end,               desc = "GitHub Issues (all)" },
+            { "<leader>gp",      function() Snacks.picker.gh_pr() end,                                   desc = "GitHub Pull Requests (open)" },
+            { "<leader>gP",      function() Snacks.picker.gh_pr({ state = "all" }) end,                  desc = "GitHub Pull Requests (all)" },
             -- LSP
             { "<leader>ld",      function() Snacks.picker.lsp_definitions() end,                         desc = "LSP Definition" },
             { "<leader>lD",      function() Snacks.picker.lsp_declarations() end,                        desc = "LSP Declaration" },
-            { "<leader>lr",      function() Snacks.picker.lsp_references() end,                          nowait = true,                     desc = "LSP References" },
+            { "<leader>lr",      function() Snacks.picker.lsp_references() end,                          nowait = true,                       desc = "LSP References" },
             { "<leader>li",      function() Snacks.picker.lsp_implementations() end,                     desc = "LSP Implementation" },
             { "<leader>lt",      function() Snacks.picker.lsp_type_definitions() end,                    desc = "LSP Type Definition" },
             { "<leader>ls",      function() Snacks.picker.lsp_symbols() end,                             desc = "LSP Symbols" },
@@ -331,8 +336,8 @@ return {
             { "<leader>cR",      function() Snacks.rename.rename_file() end,                             desc = "Rename File" },
             { "<leader>n",       function() Snacks.notifier.show_history() end,                          desc = "Notification history" },
             { "<leader>un",      function() Snacks.notifier.hide() end,                                  desc = "Dismiss All Notifications" },
-            { "]]",              function() Snacks.words.jump(vim.v.count1) end,                         desc = "Next Reference",           mode = { "n", "t" } },
-            { "[[",              function() Snacks.words.jump(-vim.v.count1) end,                        desc = "Prev Reference",           mode = { "n", "t" } },
+            { "]]",              function() Snacks.words.jump(vim.v.count1) end,                         desc = "Next Reference",             mode = { "n", "t" } },
+            { "[[",              function() Snacks.words.jump(-vim.v.count1) end,                        desc = "Prev Reference",             mode = { "n", "t" } },
 
 
             {
