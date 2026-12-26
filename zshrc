@@ -118,6 +118,7 @@ DISABLE_AUTO_TITLE="true"
 
 [ -f ~/.fzf.zsh ] && source ~/.fzf.zsh
 [ -f ~/.local/bin/kubectl ] && source <(~/.local/bin/kubectl completion zsh)
+[ -f "${ASDF_DATA_DIR}/plugins/java/set-java-home.zsh" ] && source "${ASDF_DATA_DIR}/plugins/java/set-java-home.zsh"
 source ~/.zshrc.local
 
 ### Added by Zinit's installer

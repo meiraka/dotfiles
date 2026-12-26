@@ -1,6 +1,7 @@
+export ASDF_DATA_DIR="${ASDF_DATA_DIR:-$HOME/.asdf}"
 PATH=\
 ~/.local/bin:~/.cargo/bin:~/bin:\
-${ASDF_DATA_DIR:-$HOME/.asdf}/shims:\
+${ASDF_DATA_DIR}/shims:\
 ~/.local/opt/go/bin:\
 ~/.local/opt/nvim/bin:\
 ~/.local/opt/node/bin:\
