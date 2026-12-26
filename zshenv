@@ -5,15 +5,11 @@ ${ASDF_DATA_DIR:-$HOME/.asdf}/shims:\
 ~/.local/opt/nvim/bin:\
 ~/.local/opt/node/bin:\
 ./node_modules/.bin:\
-~/.local/opt/jdk/bin:\
 ~/.local/opt/zig:\
 /usr/local/bin:$PATH
 
 export LIBRARY_PATH=$HOME/.local/lib:/opt/homebrew/lib:$LIBRARY_PATH
 export CPATH=$HOME/.local/include:/opt/homebrew/include:$CPATH
-if [ -L ~/.local/opt/jdk ]; then
-    export JAVA_HOME=~/.local/opt/jdk
-fi
 if [ -L ~/.local/opt/go ]; then
     export GOROOT=~/.local/opt/go
     export GOPATH=~/
